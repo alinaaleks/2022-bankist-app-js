@@ -1,0 +1,257 @@
+// ----- NAVIGAION -----
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 2rem;
+}
+
+.welcome {
+  font-size: 2rem;
+  font-weight: 500;
+}
+
+.logo {
+  height: 5.25rem;
+}
+
+.login {
+  display: flex;
+
+  &__input {
+    width: 12rem;
+    padding: .5rem 2rem;
+    margin-right: 1rem;
+    border: 1px solid #fff;
+    border-radius: 10rem;
+    color: inherit;
+    text-align: center;
+    font-family: inherit;
+    font-size: 1.6rem;
+    transition: all .3s;
+
+    &:focus {
+      outline: none;
+      border: 1px solid #ccc;
+    }
+
+    &::placeholder {
+      color: #bbb;
+    }
+  }
+
+  &__btn {
+    background: none;
+    border: none;
+    color: inherit;
+    font-size: 2.2rem;
+    cursor: pointer;
+    transition: all .3s;
+
+    &:hover,
+    &:focus {
+      @include btnOutline;
+    }
+  }
+}
+
+// ----- BALANCE -----
+.balance {
+  grid-column: 1 / span 2;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 2rem;
+
+  &__label {
+    margin-bottom: -0.2rem;
+    font-size: 2.2rem;
+    font-weight: 500;
+  }
+
+  &__date {
+    color: #888;
+    font-size: 1.4rem;
+  }
+
+  &__value {
+    font-size: 4.5rem;
+    font-weight: 400;
+  }
+}
+
+// ----- MOVEMENTS -----
+.movements {
+  grid-row: 2 / span 3;
+  overflow: scroll;
+  background-color: #fff;
+  border-radius: 1rem;
+
+  &__row {
+    display: flex;
+    align-items: center;
+    padding: 2.25rem 4rem;
+    border-bottom: 1px solid #eee;
+  }
+
+  &__type {
+    padding: .1rem 1rem;
+    margin-right: 2rem;
+    border-radius: 10rem;
+    color: #fff;
+    text-transform: uppercase;
+    font-size: 1.2rem;
+    font-weight: 500;
+
+    &--deposit {
+      background-image: linear-gradient(to top left, $color-green-1, $color-green-2);
+    }
+
+    &--withdrawal {
+      background-image: linear-gradient(to top left, $color-red-1, $color-red-2);
+    }
+  }
+
+  &__date {
+    color: #666;
+    text-transform: uppercase;
+    font-size: 1.2rem;
+    font-weight: 500;
+  }
+
+  &__value {
+    margin-left: auto;
+    font-size: 1.8rem;
+  }
+}
+
+// ----- SUMMARY -----
+.summary {
+  grid-row: 5 / 6;
+
+  display: flex;
+  align-items: center;
+  padding: 0 .3rem;
+  margin-top: 1rem;
+
+  &__label {
+    margin-right: .8rem;
+    text-transform: uppercase;
+    font-size: 1.2rem;
+    font-weight: 500;
+  }
+
+  &__value {
+    margin-right: 2.5rem;
+    font-size: 2.2rem;
+
+    &--in,
+    &--interest {
+      color: $color-green-3;
+   }
+
+   &--out {
+     color: $color-red-3;
+   }
+  }
+}
+
+.btn--sort {
+  margin-left: auto;
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  font-weight: 500;
+  cursor: pointer;
+
+  &:hover,
+  &:focus {
+    @include btnOutline;
+  }
+}
+
+// ----- OPERATIONS -----
+.operation {
+  padding: 3rem 4rem;
+  border-radius: 1rem;
+  color: #333;
+
+  &--transfer {
+    background-image: linear-gradient(to top left, $color-yellow-1, $color-yellow-2);
+  }
+
+  &--loan {
+    background-image: linear-gradient(to top left, $color-green-1, $color-green-2);
+  }
+
+  &--close {
+    background-image: linear-gradient(to top left, $color-red-1, $color-red-2);
+  }
+}
+
+.form {
+  display: grid;
+  grid-template-rows: auto auto;
+  grid-template-columns: 2.5fr 2.5fr 1fr;
+  gap: .4rem 1rem;
+
+  // exceptions for interest
+  &--loan {
+    grid-template-columns: 2.5fr 1fr 2.5fr;
+  }
+
+  &__input {
+    width: 100%;
+    padding: .3rem 1rem;
+    background-color: rgba(255,255,255,.4);
+    border: none;
+    border-radius: .7rem;
+    color: #333;
+    text-align: center;
+    font-family: inherit;
+    font-size: 1.6rem;
+    transition: all .3s;
+
+    &:focus {
+      outline: none;
+      background-color: rgba(255,255,255,.6);
+    }
+  }
+
+  &__label {
+    text-align: center;
+    font-size: 1.4rem;
+
+    &--loan {
+      grid-row: 2;
+    }
+  }
+
+  &__btn {
+    padding: .5rem;
+    background-color: #fff;
+    border: none;
+    border-radius: .7rem;
+    font-size: 1.8rem;
+    cursor: pointer;
+    transition: all .3s;
+
+    &:focus {
+      outline: none;
+      background-color: rgba(255,255,255,.8);
+    }
+  }
+}
+
+// ----- LOGOUT TIMER -----
+.logout-timer {
+  padding: 0 .3rem;
+  margin-top: 2rem;
+  text-align: right;
+  font-size: 1.25rem;
+}
+
+.timer {
+  font-weight: 600;
+}

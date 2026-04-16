@@ -1,0 +1,37 @@
+* {
+  box-sizing: inherit;
+  padding: 0;
+  margin: 0;
+}
+
+html {
+  box-sizing: border-box;
+  font-size: 62.5%;
+}
+
+body {
+  height: 100vh;
+  padding: 2rem;
+  background-color: #f3f3f3;
+  color: #444;
+  font-family: 'Poppins', sans-serif;
+}
+
+.app {
+  display: grid;
+  grid-template-rows: auto repeat(3, 15rem) auto;
+  grid-template-columns: 4fr 3fr;
+  gap: 2rem;
+  position: relative;
+  max-width: 100rem;
+  margin: 1.5rem auto;
+  opacity: 0;
+  transition: all 1s;
+}
+
+h2 {
+  margin-bottom: 1.5rem;
+  color: #333;
+  font-size: 1.8rem;
+  font-weight: 600;
+}
